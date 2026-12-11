@@ -23,6 +23,18 @@
         "seal_sha256": "b5b135cd54048b1fceea3183a9dc927d741a45cfca5a26679c0919bb8cff1743",
         "tag": "v0.1.60"
       }
+    },
+    "v0.1.61": {
+      "outcome": "published",
+      "private_run": "https://github.com/lmctlhq/lmoffice/actions/runs/48752386993",
+      "public_run": "https://github.com/lmctl-ai/lmoffice/actions/runs/48753240393",
+      "qualification_run": "https://github.com/lmctl-ai/lmoffice/actions/runs/48753346926",
+      "request": {
+        "bundle_asset_id": 864631969,
+        "seal_asset_id": 864631737,
+        "seal_sha256": "4262aa8295a099b28d7cb38eb9af07d52a7e4271ce896d6792c092da73b7c545",
+        "tag": "v0.1.61"
+      }
     }
   },
   "format": "native-release-state/2"

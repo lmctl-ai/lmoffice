@@ -21,6 +21,7 @@ rx = run_lmcode(px, {command:["lmoffice","xlsx","--lmcode","$DSLFILE"]}); assert
 let cells = split(json_parse(rx.result.inspect).text, "\n");
 let quarterly_total = json_parse(cells[3]) + json_parse(cells[5]) + json_parse(cells[7]);
 let workbook_readback = rx.result.markdown;
+let total_line = "The workbook readback supplied by the first block is below. Its planned quarterly total is " + quarterly_total + " dollars.";
 
 # host dependency: cli="lmoffice docx" install="github:lmctl-ai/lmoffice@v0.1.58"
 schema_pd = load_schema(schema="../schema/docx.dsl.json");
@@ -28,7 +29,7 @@ pd = _lmcode_ schema_pd;
 let memo = docx.create(${output});
 memo.title("Quarterly operating memo").author("Cedar Peak Analytics");
 memo.heading("Quarterly operating memo", 1);
-memo.paragraph("The workbook readback supplied by the first block is below. Its planned quarterly total is ${quarterly_total} dollars.");
+memo.paragraph(${total_line});
 memo.markdown(${workbook_readback});
 memo.heading("Decision", 2);
 memo.paragraph("The leadership team approved the plan for the next operating cycle and will review actuals against the workbook at month end.");

@@ -21,12 +21,13 @@ rx = run_lmcode(px, {command:["lmoffice","xlsx","--lmcode","$DSLFILE"]}); assert
 let cells = split(json_parse(rx.result.inspect).text, "\n");
 let forecast_total = json_parse(cells[3]) + json_parse(cells[5]) + json_parse(cells[7]);
 let workbook_readback = rx.result.markdown;
+let total_line = "Forecast total: " + forecast_total + " dollars";
 
 # host dependency: cli="lmoffice pptx" install="github:lmctl-ai/lmoffice@v0.1.58"
 schema_pp = load_schema(schema="../schema/pptx.dsl.json");
 pp = _lmcode_ schema_pp;
 let deck = pptx.create(${output});
-let first = deck.slide(); first.title("Quarterly revenue briefing").text(72.0, 180.0, 1080.0, 72.0, "Forecast total: ${forecast_total} dollars").text(72.0, 280.0, 1080.0, 100.0, "The outer script calculated this total from the workbook's stored numeric cells.").notes("Formula results are not evaluated by lmoffice; the values were read back through inspect.");
+let first = deck.slide(); first.title("Quarterly revenue briefing").text(72.0, 180.0, 1080.0, 72.0, ${total_line}).text(72.0, 280.0, 1080.0, 100.0, "The outer script calculated this total from the workbook's stored numeric cells.").notes("Formula results are not evaluated by lmoffice; the values were read back through inspect.");
 deck.markdown(${workbook_readback});
 deck.save();
 end _lmcode_

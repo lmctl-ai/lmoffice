@@ -2,6 +2,15 @@
 
 This is the public repository of lmoffice, a NativeAOT .NET 8 lmcode host for lmscript that creates and inspects Word, Excel and PowerPoint Open XML documents. Implementation source is private (`lmctlhq/lmoffice`); this repo holds the README, docs, schemas, examples, release qualification tests and release policy.
 
+## Relationships
+
+```repo-map
+repo: lmctl-ai/lmoffice
+depends_on: lmctl-ai/lmctl
+dependents: lmctl-ai/lmgallery, lmctlhq/lmcom, lmctlhq/lmpdf
+```
+
+
 ## Start here
 
 - Read `durable-memory/index.md` first (overview, build/test, status).
